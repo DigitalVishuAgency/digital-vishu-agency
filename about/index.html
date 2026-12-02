@@ -8,11 +8,14 @@
 <link rel="canonical" href="https://digitalvishu.website/about/">
    <!-- Favicon -->
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
+   <meta property="og:image" content="https://digitalvishu.website/about.webp">
+<meta property="og:image:alt" content="Vishal Thapa, Founder of Digital Vishu Agency">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://digitalvishu.website/about.webp">
 <meta property="og:type" content="website">
 <meta property="og:title" content="About Digital Vishu Agency | Founder Vishal Thapa">
 <meta property="og:description" content="The agency's story, founder's learning journey, SEO experience and digital projects.">
 <meta property="og:url" content="https://digitalvishu.website/about/">
-<meta property="og:image" content="https://digitalvishu.website/og-image.jpg"><!-- add this image later -->
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -529,6 +532,18 @@ const io = new IntersectionObserver((es, o) => es.forEach(e => {
   if (e.isIntersecting) { e.target.classList.add('in'); o.unobserve(e.target); }
 }), { threshold: .15 });
 document.querySelectorAll('.rv, .steps').forEach(el => io.observe(el));
+   <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "About Digital Vishu Agency | Founder Vishal Thapa",
+  "url": "https://digitalvishu.website/about/",
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "contentUrl": "https://digitalvishu.website/about.webp"
+  }
+}
+</script>
 </script>
 </body>
 </html>
