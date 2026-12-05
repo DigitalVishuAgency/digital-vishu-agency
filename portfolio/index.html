@@ -147,6 +147,8 @@ h2{font-size:clamp(1.9rem,5vw,3.8rem);font-weight:800;max-width:20ch;overflow-wr
 .tag{background:var(--pale);border-radius:999px;padding:.2rem .9rem;font-weight:700;font-size:.85rem}
 .cert{aspect-ratio:16/10;margin-top:.8rem;border:2px dashed var(--salmon);background:transparent;color:#555;font-weight:500}
 .cert img{width:100%;height:100%;object-fit:cover;border-radius:12px}
+.cert.pdf{padding:0;overflow:hidden;border-style:solid}
+.cert iframe{width:100%;height:100%;border:0;border-radius:12px;display:block}
 @media(max-width:800px){.grid2{grid-template-columns:1fr}}
 
 /* ---------- 6. INTERNSHIP ---------- */
@@ -162,6 +164,10 @@ h2{font-size:clamp(1.9rem,5vw,3.8rem);font-weight:800;max-width:20ch;overflow-wr
 .icard .todo{background:transparent;color:#e5dccd}
 .side{display:grid;gap:1rem;align-content:start}
 .side .ph{aspect-ratio:16/10;background:transparent;border:2px dashed var(--orange);color:var(--cream)}
+.side .ph img{width:100%;height:100%;object-fit:contain}
+.side .ph.logo-box{background:#fff!important;border:2px solid #fff;padding:.8rem}
+.side .pdf{padding:0;overflow:hidden;border-style:solid}
+.side iframe{width:100%;height:100%;border:0;border-radius:12px;display:block}
 .itl{margin-top:2.5rem;position:relative;display:flex;justify-content:space-between;gap:1rem;padding-top:2.2rem}
 .itl::before,.itl .bar{content:"";position:absolute;left:0;right:0;top:7px;height:3px;background:rgba(255,249,240,.2)}
 .itl .bar{background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform 1.8s ease}
@@ -623,7 +629,7 @@ const CONFIG = {
 const EDUCATION = [
   { institution: 'Tutedude', course: 'Online Digital Marketing Course', status: 'Completed',
     text: 'Completed an online digital marketing course to build foundational knowledge of digital marketing concepts and practices.',
-    certificate: '' },
+    certificate: '/tutedude.pdf' },
   { institution: 'Morzo Group, Kotdwar', course: 'Offline Digital Marketing Course', status: 'Completed',
     text: 'Completed offline digital marketing training to develop practical understanding of digital marketing.',
     certificate: '' }
@@ -632,31 +638,46 @@ const EDUCATION = [
 const INTERNSHIP = {
   company: 'Skyrise Journeys', role: 'SEO Intern', location: 'Dehradun, Uttarakhand', duration: '13 August 2026 – 13 November 2026',
   text: 'Completed a three-month SEO internship at Skyrise Journeys, gaining professional exposure to search engine optimization and understanding how SEO work is approached in a real working environment.',
-  logo: '', certificate: '',
-  learnings: [],     /* e.g. 'How keyword research is planned in a working team' */
-  tasks: []          /* add the exact SEO tasks you performed, only when verified */
+logo: '/sky.png', certificate: '/skyrise.pdf',
+    learnings: [
+    'On-Page SEO',
+    'Off-Page SEO',
+    'Keyword Research',
+    'Competitor Analysis',
+    'SEO Audit',
+    'Content Optimization',
+    'Image Optimization',
+    'WordPress',
+    'Google Search Console',
+    'Website Indexing'
+  ],
+   tasks: [
+    'On-page SEO work',
+    'Off-page SEO work',
+    'Keyword research and competitor analysis'
+  ]
 };
 
 /* samples: list of image paths for real work. Leave [] until you have genuine samples. */
 const WORK = [
   { title: 'SEO & Website Optimization', hint: 'Website SEO improvements, keyword research, on-page SEO, technical SEO checks, Search Console or Analytics screenshots.',
-    icon: 'M21 8a13 13 0 1 0 0 26 13 13 0 0 0 0-26zM31 31l11 11', samples: [] },
-  { title: 'Website Development', hint: 'Website layouts, responsive pages, sections, landing pages, business website projects.',
-    icon: 'M6 8h36v28H6zM6 16h36M18 42h12M24 36v6', samples: [] },
-  { title: 'Digital Marketing', hint: 'Marketing strategy examples, social media content, campaign creatives, content planning.',
-    icon: 'M8 10h32v22H20l-10 8v-8H8zM16 18h16M16 25h10', samples: [] },
-  { title: 'Creative Work', hint: 'Graphic design samples, social media designs, website visual elements, other genuine creative work.',
-    icon: 'M8 40l6-16 12 12zM22 22l14-14 6 6-14 14z', samples: [] }
+icon: 'M21 8a13 13 0 1 0 0 26 13 13 0 0 0 0-26zM31 31l11 11', samples: ['/call.webp', '/local.webp'] },
+   { title: 'Website Development', hint: 'Website layouts, responsive pages, sections, landing pages, business website projects.',
+icon: 'M6 8h36v28H6zM6 16h36M18 42h12M24 36v6', samples: ['/vishuwork.webp', '/fitnesswork.webp'] },
+   { title: 'Digital Marketing', hint: 'Marketing strategy examples, social media content, campaign creatives, content planning.',
+icon: 'M8 10h32v22H20l-10 8v-8H8zM16 18h16M16 25h10', samples: ['/yt.webp', '/shorts.webp'] },
+   { title: 'Creative Work', hint: 'Graphic design samples, social media designs, website visual elements, other genuine creative work.',
+icon: 'M8 40l6-16 12 12zM22 22l14-14 6 6-14 14z', samples: ['/evil.webp', '/zoo.webp'] }
 ];
 
 const PROJECTS = [
-  { title: 'Vishu Paradise', type: 'Personal Website Project', url: 'https://vishuparadise.site/', screenshot: '', shots: [],
+  { title: 'Vishu Paradise', type: 'Personal Website Project', url: 'https://vishuparadise.site/', screenshot: '/vishuparadise.png', shots: [],
     overview: 'A personal website project created to establish my digital presence and showcase my identity, interests and professional journey.',
     contribution: '', features: '' },
-  { title: 'Fitness Temple Gym', type: 'Gym Website Project', url: 'https://fitnesstemple.fit/', screenshot: '', shots: [],
+  { title: 'Fitness Temple Gym', type: 'Gym Website Project', url: 'https://fitnesstemple.fit/', screenshot: '/gymfavicon.png', shots: [],
     overview: "A gym website project designed to present the gym's identity, facilities, information and membership inquiry options.",
     contribution: '', features: '' },
-  { title: 'Digital Vishu Agency', type: 'Agency Website Project', url: 'https://digitalvishu.website/', screenshot: '', shots: [],
+  { title: 'Digital Vishu Agency', type: 'Agency Website Project', url: 'https://digitalvishu.website/', screenshot: '/favicon.png', shots: [],
     overview: 'The official website project for Digital Vishu Agency, presenting its services, brand identity and digital marketing solutions.',
     contribution: '', features: '' }
 ];
@@ -710,7 +731,11 @@ $('#eduGrid').innerHTML = EDUCATION.map((e, i) => `
   <span class="type">${esc(e.course)}</span><h3>${esc(e.institution)}</h3>
   <div class="tagrow"><span class="tag">${esc(e.status)}</span></div>
   <p>${esc(e.text)}</p>
-  <div class="cert ph">${e.certificate ? `<img src="${esc(e.certificate)}" alt="${esc(e.course)} certificate from ${esc(e.institution)}" loading="lazy">` : '<span>Certificate image<small>Add only if you have the real certificate</small></span>'}</div>
+   ${e.certificate ? (/\.pdf$/i.test(e.certificate)
+    ? `<div class="cert ph pdf"><iframe src="${esc(e.certificate)}" title="${esc(e.course)} certificate from ${esc(e.institution)}" loading="lazy"></iframe></div>
+       <a class="btn btn-line btn-sm" style="align-self:flex-start;margin-top:.6rem" href="${esc(e.certificate)}" target="_blank" rel="noopener">Open certificate (PDF)</a>`
+    : `<div class="cert ph"><img src="${esc(e.certificate)}" alt="${esc(e.course)} certificate from ${esc(e.institution)}" loading="lazy"></div>`)
+  : '<div class="cert ph"><span>Certificate image<small>Add only if you have the real certificate</small></span></div>'}
  </article>`).join('');
 
 /* ---------- 6. INTERNSHIP ---------- */
@@ -725,10 +750,15 @@ $('#icard').innerHTML = `
   <h4>Work responsibilities</h4>
   ${I.tasks.length ? `<ul class="list">${I.tasks.map(l => `<li>${esc(l)}</li>`).join('')}</ul>` : todo('To be added: the exact SEO tasks you performed. Only add verified work.')}
  </div>
- <div class="side">
-  <div class="ph">${I.logo ? `<img src="${esc(I.logo)}" alt="${esc(I.company)} logo" loading="lazy">` : 'Company logo<small>Add if available</small>'}</div>
-  <div class="ph">${I.certificate ? `<img src="${esc(I.certificate)}" alt="Internship certificate from ${esc(I.company)}" loading="lazy">` : 'Internship certificate<small>Add if available</small>'}</div>
+  <div class="side">
+  ${I.logo ? `<div class="ph logo-box"><img src="${esc(I.logo)}" alt="${esc(I.company)} logo" loading="lazy"></div>` : '<div class="ph">Company logo<small>Add if available</small></div>'}
+  ${I.certificate ? (/\.pdf$/i.test(I.certificate)
+    ? `<div class="ph pdf"><iframe src="${esc(I.certificate)}" title="Internship certificate from ${esc(I.company)}" loading="lazy"></iframe></div>
+       <a class="btn btn-line btn-sm" style="border-color:var(--cream);color:var(--cream)" href="${esc(I.certificate)}" target="_blank" rel="noopener">Open certificate (PDF)</a>`
+    : `<div class="ph"><img src="${esc(I.certificate)}" alt="Internship certificate from ${esc(I.company)}" loading="lazy"></div>`)
+  : '<div class="ph">Internship certificate<small>Add if available</small></div>'}
  </div>`;
+   
 
 /* ---------- 7. WORK ---------- */
 $('#workGrid').innerHTML = WORK.map((w, i) => `
