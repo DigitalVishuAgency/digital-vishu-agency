@@ -166,8 +166,24 @@ h2{font-size:clamp(1.9rem,5vw,3.8rem);font-weight:800;max-width:20ch;overflow-wr
 .side .ph{aspect-ratio:16/10;background:transparent;border:2px dashed var(--orange);color:var(--cream)}
 .side .ph img{width:100%;height:100%;object-fit:contain}
 .side .ph.logo-box{background:#fff!important;border:2px solid #fff;padding:.8rem}
-.side .pdf{padding:0;overflow:hidden;border-style:solid}
-.side iframe{width:100%;height:100%;border:0;border-radius:12px;display:block}
+
+.side .pdf{
+  width:100%;
+  aspect-ratio:1.414 / 1;
+  min-height:250px;
+  padding:0;
+  overflow:hidden;
+  border-style:solid;
+}
+
+.side iframe{
+  width:100%;
+  height:100%;
+  min-height:250px;
+  border:0;
+  border-radius:12px;
+  display:block;
+}
 .itl{margin-top:2.5rem;position:relative;display:flex;justify-content:space-between;gap:1rem;padding-top:2.2rem}
 .itl::before,.itl .bar{content:"";position:absolute;left:0;right:0;top:7px;height:3px;background:rgba(255,249,240,.2)}
 .itl .bar{background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform 1.8s ease}
@@ -359,6 +375,12 @@ footer p{max-width:36ch;opacity:.85;margin-top:.8rem}
 }
    #projGrid .shot{background:#fff!important}
 #projGrid .shot img{width:45%;height:45%;object-fit:contain;display:block;margin:auto}
+   .project-name{
+  font-size:1.2rem;
+  font-weight:700;
+  margin:.8rem 0;
+  color:var(--ink);
+}
 </style>
 </head>
 
@@ -667,7 +689,7 @@ logo: '/sky.png', certificate: '/skyrise.pdf',
 /* samples: list of image paths for real work. Leave [] until you have genuine samples. */
 const WORK = [
   { title: 'SEO & Website Optimization', hint: 'Website SEO improvements, keyword research, on-page SEO, technical SEO checks, Search Console or Analytics screenshots.',
-icon: 'M21 8a13 13 0 1 0 0 26 13 13 0 0 0 0-26zM31 31l11 11', samples: ['/call.webp', '/local.webp'] },
+icon: 'M21 8a13 13 0 1 0 0 26 13 13 0 0 0 0-26zM31 31l11 11', samples: ['/calls.webp', '/local.webp'] },
    { title: 'Website Development', hint: 'Website layouts, responsive pages, sections, landing pages, business website projects.',
 icon: 'M6 8h36v28H6zM6 16h36M18 42h12M24 36v6', samples: ['/vishuwork.webp', '/fitnesswork.webp'] },
    { title: 'Digital Marketing', hint: 'Marketing strategy examples, social media content, campaign creatives, content planning.',
@@ -777,8 +799,7 @@ $('#workGrid').innerHTML = WORK.map((w, i) => `
 $('#projGrid').innerHTML = PROJECTS.map((p, i) => `
  <article class="proj rv" style="--i:${i}">
   <div class="shot">${p.screenshot ? `<img src="${esc(p.screenshot)}" alt="Screenshot of the ${esc(p.title)} website" loading="lazy">` : `<div class="ph">${esc(p.title)}<small>Add website screenshot</small></div>`}</div>
-  <span class="n">Project ${String(i + 1).padStart(2, '0')}</span>
- 
+<h3 class="project-name">${esc(p.title)}</h3> 
 <div class="acts">
   <a class="btn btn-sm" href="${esc(p.url)}" target="_blank" rel="noopener">
     Visit Website
